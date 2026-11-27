@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistem Informasi Absensi Siswa</title>
+
+    <!-- Menghubungkan CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ================================= -->
+    <!-- HALAMAN LOGIN -->
+    <!-- ================================= -->
+
+    <section id="halamanLogin" class="login-page">
+
+        <div class="login-box">
+
+            <div class="login-logo">
+                <div class="logo-icon">🎓</div>
+                <h2>ABSENSI SISWA</h2>
+                <p>Sistem Informasi Akademik</p>
+            </div>
+
+            <div class="login-title">
+                <h3>Selamat Datang!</h3>
+                <p>Silakan login untuk masuk ke sistem</p>
+            </div>
+
+            <form id="formLogin">
+
+                <div class="login-input">
+                    <label>Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Masukkan username"
+                        required>
+                </div>
+
+                <div class="login-input">
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Masukkan password"
+                        required>
+                </div>
+
+                <p id="pesanLogin"></p>
+
+                <button type="submit" class="btn-login">
+                    LOGIN
+                </button>
+
+            </form>
+
+            <div class="login-footer">
+                <p>© 2026 Sistem Informasi Akademik</p>
+                <p>Absensi Siswa</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- HALAMAN DASHBOARD -->
+    <!-- ================================= -->
+
+    <div id="aplikasi" hidden>
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+
+            <h2>ABSENSI SISWA</h2>
+
+            <p class="subtitle">
+                Sistem Informasi Akademik
+            </p>
+
+            <nav>
+
+                <a href="#"
+                    class="active"
+                    onclick="bukaHalaman('dashboard', this)">
+                    🏠 Dashboard
+                </a>
+
+                <a href="#"
+                    onclick="bukaHalaman('siswa', this)">
+                    👨‍🎓 Data Siswa
+                </a>
+
+                <a href="#"
+                    onclick="bukaHalaman('absensi', this)">
+                    📝 Absensi
+                </a>
+
+                <a href="#"
+                    onclick="bukaHalaman('laporan', this)">
+                    📊 Laporan
+                </a>
+
+                <a href="#"
+                    onclick="logout()">
+                    🚪 Logout
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                Sistem Absensi Sekolah
+            </div>
+
+        </div>
+
+
+        <!-- KONTEN UTAMA -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div>
+                    <h2 id="judulHalaman">Dashboard</h2>
+
+                    <p>
+                        Sistem Informasi Akademik Absensi Siswa
+                    </p>
+                </div>
+
+                <div class="tanggal" id="tanggal"></div>
+
+            </header>
+
+
+            <!-- ================================= -->
+            <!-- MENU DASHBOARD -->
+            <!-- ================================= -->
+
+            <section id="dashboard" class="halaman">
+
+                <h3>Selamat Datang di Sistem Absensi</h3>
+
+                <p class="deskripsi">
+                    Kelola data siswa dan kehadiran dengan lebih mudah.
+                </p>
+
+                <div class="statistik">
+
+                    <div class="card">
+                        <h4>Total Siswa</h4>
+                        <h1 id="totalSiswa">0</h1>
+                    </div>
+
+                    <div class="card hadir">
+                        <h4>Hadir Hari Ini</h4>
+                        <h1 id="totalHadir">0</h1>
+                    </div>
+
+                    <div class="card sakit">
+                        <h4>Sakit</h4>
+                        <h1 id="totalSakit">0</h1>
+                    </div>
+
+                    <div class="card izin">
+                        <h4>Izin</h4>
+                        <h1 id="totalIzin">0</h1>
+                    </div>
+
+                    <div class="card alpha">
+                        <h4>Alpha</h4>
+                        <h1 id="totalAlpha">0</h1>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <h3>Informasi Sistem</h3>
+
+                    <p>
+                        Website ini digunakan untuk membantu guru
+                        dalam mengelola data siswa, mencatat
+                        kehadiran, dan melihat laporan absensi siswa.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- MENU DATA SISWA -->
+            <!-- ================================= -->
+
+            <section id="siswa" class="halaman" hidden>
+
+                <h3>Data Siswa</h3>
+
+                <!-- FORM TAMBAH SISWA -->
+                <div class="panel">
+
+                    <h3>Tambah Data Siswa</h3>
+
+                    <form id="formSiswa">
+
+                        <div class="form-grid">
+
+                            <div>
+                                <label>NIS</label>
+
+                                <input
+                                    type="text"
+                                    id="nis"
+                                    placeholder="Masukkan NIS"
+                                    required>
+                            </div>
+
+                            <div>
+                                <label>Nama Siswa</label>
+
+                                <input
+                                    type="text"
+                                    id="nama"
+                                    placeholder="Masukkan nama siswa"
+                                    required>
+                            </div>
+
+                            <div>
+                                <label>Kelas</label>
+
+                                <select id="kelas" required>
+
+                                    <option value="">Pilih Kelas</option>
+                                    <option value="X RPL">X RPL</option>
+                                    <option value="XI TKJ">XI TKJ</option>
+                                    <option value="XII MM">XII MM</option>
+                                    <option value="XI AKL">XI AKL</option>
+
+                                </select>
+                            </div>
+
+                            <div>
+                                <label>Jenis Kelamin</label>
+
+                                <select id="jenisKelamin" required>
+
+                                    <option value="">Pilih Jenis Kelamin</option>
+                                    <option value="Laki-laki">Laki-laki</option>
+                                    <option value="Perempuan">Perempuan</option>
+
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="btn">
+                            + Tambah Siswa
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- TABEL DATA SISWA -->
+                <div class="panel">
+
+                    <h3>Daftar Siswa</h3>
+
+                    <input
+                        type="text"
+                        id="cariSiswa"
+                        placeholder="Cari nama atau NIS siswa..."
+                        oninput="tampilkanSiswa()">
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>NIS</th>
+                                    <th>Nama Siswa</th>
+                                    <th>Kelas</th>
+                                    <th>Jenis Kelamin</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabelSiswa"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- MENU ABSENSI -->
+            <!-- ================================= -->
+
+            <section id="absensi" class="halaman" hidden>
+
+                <h3>Absensi Siswa</h3>
+
+                <div class="panel">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label>Tanggal Absensi</label>
+
+                            <input
+                                type="date"
+                                id="tanggalAbsensi">
+                        </div>
+
+                        <div>
+                            <label>Pilih Kelas</label>
+
+                            <select
+                                id="filterKelas"
+                                onchange="tampilkanAbsensi()">
+
+                                <option value="">Semua Kelas</option>
+                                <option value="X RPL">X RPL</option>
+                                <option value="XI TKJ">XI TKJ</option>
+                                <option value="XII MM">XII MM</option>
+                                <option value="XI AKL">XI AKL</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>NIS</th>
+                                    <th>Nama Siswa</th>
+                                    <th>Kelas</th>
+                                    <th>Status Kehadiran</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabelAbsensi"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <button
+                        class="btn"
+                        onclick="simpanAbsensi()">
+
+                        Simpan Absensi
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- MENU LAPORAN -->
+            <!-- ================================= -->
+
+            <section id="laporan" class="halaman" hidden>
+
+                <h3>Laporan Absensi Siswa</h3>
+
+                <div class="panel">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label>Pilih Tanggal</label>
+
+                            <input
+                                type="date"
+                                id="tanggalLaporan">
+                        </div>
+
+                        <div>
+                            <label>Pilih Kelas</label>
+
+                            <select id="kelasLaporan">
+
+                                <option value="">Semua Kelas</option>
+                                <option value="X RPL">X RPL</option>
+                                <option value="XI TKJ">XI TKJ</option>
+                                <option value="XII MM">XII MM</option>
+                                <option value="XI AKL">XI AKL</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="btn"
+                        onclick="tampilkanLaporan()">
+
+                        Tampilkan Laporan
+
+                    </button>
+
+                    <button
+                        class="btn btn-print"
+                        onclick="window.print()">
+
+                        Cetak Laporan
+
+                    </button>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>NIS</th>
+                                    <th>Nama Siswa</th>
+                                    <th>Kelas</th>
+                                    <th>Tanggal</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabelLaporan"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+
+                © 2026 Sistem Informasi Akademik Absensi Siswa
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ================================= -->
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
